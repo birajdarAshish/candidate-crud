@@ -1,0 +1,17 @@
+meta {
+  name: Delete Candidate
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/candidates/{{candidateId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 204", function() {
+    expect(res.getStatus()).to.equal(204);
+  });
+}
