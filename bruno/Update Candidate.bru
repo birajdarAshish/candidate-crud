@@ -1,0 +1,43 @@
+meta {
+  name: Update Candidate
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/candidates/{{candidateId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "fullName": "Ashish Birajdar",
+    "email": "ashish@example.com",
+    "phone": "+919876543210",
+    "location": "Bangalore",
+    "currentTitle": "Senior Software Engineer",
+    "currentCompany": "Example Corp",
+    "yearsOfExperience": 6.5,
+    "noticePeriodDays": 45,
+    "expectedSalary": 2200000.00,
+    "currency": "INR",
+    "summary": "Backend engineer specializing in Java, Spring Boot, distributed systems, and SQL.",
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "SQL",
+      "Kafka"
+    ]
+  }
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("skills were updated", function() {
+    expect(res.getBody().skills).to.include("Kafka");
+  });
+}

@@ -1,0 +1,44 @@
+meta {
+  name: Create Candidate
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/candidates
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "fullName": "Ashish Birajdar",
+    "email": "ashish@example.com",
+    "phone": "+919876543210",
+    "location": "Pune",
+    "currentTitle": "Software Engineer",
+    "currentCompany": "Example Corp",
+    "yearsOfExperience": 5.0,
+    "noticePeriodDays": 30,
+    "expectedSalary": 1800000.00,
+    "currency": "INR",
+    "summary": "Backend engineer with Java and Spring Boot experience.",
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "SQL"
+    ]
+  }
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("response contains candidate", function() {
+    expect(res.getBody().id).to.be.a("string");
+  });
+
+  bru.setVar("candidateId", res.getBody().id);
+}
